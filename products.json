@@ -1,0 +1,164 @@
+{
+    "phones": [
+        {
+            "name": "Iphone 17",
+            "brand": "Apple",
+            "price": 799,
+            "specs": "6.3-inch Super Retina XDR OLED display; A19 chip; 48MP main camera and 48MP ultra-wide camera; 18MP Center Stage front camera; USB-C; Face ID; 256GB storage; all-day battery life.",
+            "image": "images/iphone17.jpg"
+        },
+        {
+            "name": "Galaxy S25",
+            "brand": "Samsung",
+            "price": 799,
+            "specs": "6.2-inch Dynamic AMOLED 2X display with up to 120Hz refresh rate; Snapdragon 8 Elite for Galaxy processor; 50MP main, 12MP ultra-wide, and 10MP 3x telephoto rear cameras; 12MP front camera; 5G; USB-C; 4000mAh battery; storage options vary by model.",
+            "image": "images/galaxyS25.jpg"
+        },
+        {
+            "name": "Iphone 13",
+            "brand": "Apple",
+            "price": 600,
+            "specs": "6.1-inch Super Retina XDR OLED display; A15 Bionic chip; dual 12MP rear cameras (wide and ultra-wide); 12MP TrueDepth front camera; Face ID; 5G; Lightning connector; storage options vary by model.",
+            "image": "images/iphone13.jpg"
+        },
+        {
+            "name": "Pixel 9",
+            "brand": "Google",
+            "price": 799,
+            "specs": "6.3-inch Actua OLED display with up to 120Hz refresh rate; Google Tensor G4 chip; 50MP main and 48MP ultra-wide rear cameras; 10.5MP front camera; 5G; USB-C; 4700mAh typical battery capacity; 128GB or 256GB storage options.",
+            "image": "images/pixel9.jpg"
+        },
+        {
+            "name": "Galaxy Z Flip 7",
+            "brand": "Samsung",
+            "price": 999,
+            "specs": "Foldable 6.7-inch FHD+ Dynamic AMOLED 2X inner display; 3.4-inch Super AMOLED flex window cover screen; Snapdragon 8 Gen 4 processor; dual rear camera system; 4000mAh dual battery.",
+            "image": "images/galaxyZFlip.jpg"
+        },
+        {
+            "name": "Pixel 11 Pro Fold",
+            "brand": "Google",
+            "price": 1899,
+            "specs": "8.0-inch flexible inner OLED foldable screen with 120Hz refresh rate; 6.4-inch outer cover display; Google Tensor G6 chip; advanced triple rear camera system optimized for foldable angles; multi-window productivity; 5G; USB-C.",
+            "image": "images/pixel11Fold.jpg"
+        }
+
+    ],
+
+    "laptops": [
+        {
+            "name": "MacBook Pro 16 (M5 Pro)",
+            "brand": "Apple",
+            "price": 2699,
+            "processor": "Apple M5 Pro",
+            "ram": "24GB",
+            "storage": "1TB SSD",
+            "screen": "16.2\"",
+            "battery": "24 hrs",
+            "image": "images/macbook-pro.jpg"
+        },
+        {
+            "name": "Acer Aspire Go 15",
+            "brand": "Acer",
+            "price": 399,
+            "processor": "Snapdragon C",
+            "ram": "8GB",
+            "storage": "512GB SSD",
+            "screen": "15.6\"",
+            "battery": "10 hrs",
+            "image": "images/acer-aspire.jpg"
+        },
+        {
+            "name": "Razer Blade 16",
+            "brand": "Razer",
+            "price": 3499,
+            "processor": "Intel Core Ultra 9 386H",
+            "ram": "32GB",
+            "storage": "1TB SSD",
+            "screen": "16\"",
+            "battery": "6 hrs",
+            "image": "images/razer-blade.jpg"
+        },
+        {
+            "name": "Dell XPS 14",
+            "brand": "Dell",
+            "price": 1599,
+            "processor": "Intel Core Ultra 5 325",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "screen": "14\"",
+            "battery": "14 hrs",
+            "image": "images/dell-xps.jpg"
+        },
+        {
+            "name": "MacBook Air 13 (M5)",
+            "brand": "Apple",
+            "price": 1099,
+            "processor": "Apple M5",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "screen": "13.6\"",
+            "battery": "15 hrs",
+            "image": "images/macbook-air.jpg"
+        },
+        {
+            "name": "Lenovo IdeaPad Slim 5x",
+            "brand": "Lenovo",
+            "price": 849,
+            "processor": "Snapdragon X2 Plus",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "screen": "15.3\"",
+            "battery": "16 hrs",
+            "image": "images/lenovo-slim5x.jpg"
+        }
+
+    ],
+    
+    "tablets": [
+        {
+            "name": "Ipad Air",
+            "brand": "Apple",
+            "price": 799,
+            "specs": "10.9-inch Liquid Retina display; Apple M1 chip; 12MP Ultra Wide front camera with Center Stage; Wi-Fi 6; Touch ID; all-day battery life.",
+            "image": "images/ipadAir.jpg"
+        },
+        {
+            "name": "Galaxy Tab S12",
+            "brand": "Samsung",
+            "price": 1399,
+            "specs": "12.4-inch Super AMOLED display with 120Hz refresh rate; high-performance processor; dual rear cameras; S-Pen included; large capacity battery for all-day use.",
+            "image": "images/galaxyS25.jpg"
+        },
+        {
+            "name": "Idea Tab Plus",
+            "brand": "Lenove",
+            "price": 294,
+            "specs": "10.1-inch FHD IPS display; Octa-core processor; dual speakers with Dolby Atmos; 8MP rear camera; lightweight design built for everyday family entertainment.",
+            "image": "images/ideaTab.jpg"
+        },
+        {
+            "name": "MovinkPad 11",
+            "brand": "Wacom",
+            "price": 499,
+            "specs": "11.2-inch OLED pen display; professional stylus support for creators; high color accuracy; USB-C connectivity; ultra-slim portable design.",
+            "image": "images/movink.jpg"
+        },
+        {
+            "name": "Fire HD 10",
+            "brand": "Amazon",
+            "price": 799,
+            "specs": "10.1-inch 1080p Full HD display; 3GB RAM; 32GB expandable storage; up to 12 hours of battery life; optimized for streaming apps and reading.",
+            "image": "images/fireHD.jpg"
+        },
+        {
+            "name": "OnePlus Pad 3",
+            "brand": "Microsoft",
+            "price": 799,
+            "specs": "11.6-inch high-refresh-rate display; fast charging support; immersive quad-speaker audio; powerful multitasking capabilities and smooth gaming performance.",
+            "image": "images/oneplus.jpg"
+        }
+
+    ]
+    
+}
