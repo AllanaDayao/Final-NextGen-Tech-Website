@@ -54,24 +54,8 @@
 
   <body>
     <!--  nav bar  -->
-      <header class="site-header">
-      <div class="container">
-        <!-- logo links to the home page -->
-        <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
+    <?php include("includes/header.php"); ?>
 
-        <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="phones.html">Phones</a></li>
-          <li><a href="tablets.html"  class = "active">Tablets</a></li>
-          <li><a href="laptops.html">Laptops</a></li>
-          <li><a href="repairs.html">Repairs</a></li>
-          <li><a href="bookARepair.html">Book a repair</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
-        </nav>
-      </div>
-    </header>
     <!-- Phone page container-->
     <div id="tablet-page" class="card-container">
 
@@ -106,16 +90,11 @@
       <div id="tablet-showcase"></div>
 
       <!-- footer  -->
-      <footer class="site-footer">
-        <div class="container">
-        <!-- logo links to the home page -->
-          <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-          <p>&copy; 2026 NextGen Tech. All rights reserved.</p>
-        </div>
-      </footer>
+      <?php include("includes/footer.php"); ?>
 
 
-      <!-- event handling for buttons-->
+
+      <!-- event handling for buttons
       <script>
         window.onload = function () {
 
@@ -180,7 +159,7 @@
             });
           });
         };
-      </script>
+      </script> -->
     </div>
   </body>
 </html>

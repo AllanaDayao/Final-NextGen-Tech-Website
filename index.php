@@ -135,26 +135,7 @@
 
 <body>
 
-    <!--  nav bar  -->
-      <header class="site-header">
-      <div class="container">
-        <!-- logo links to the home page -->
-        <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-
-        <nav>
-        <ul class="nav-links">
-          <li><a href="index.html" class = "active">Home</a></li>
-          <li><a href="phones.html" >Phones</a></li>
-          <li><a href="tablets.html">Tablets</a></li>
-          <li><a href="laptops.html">Laptops</a></li>
-          <li><a href="repairs.html">Repairs</a></li>
-          <li><a href="bookARepair.html">Book a repair</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
-        </nav>
-      </div>
-    </header>
-
+  <?php include("includes/header.php"); ?>
   <main>
     <section class="banner">
       <div class="container">
@@ -231,15 +212,10 @@
   </main>
 
   <!-- footer  -->
-  <footer class="site-footer">
-    <div class="container">
-      <!-- logo links to the home page -->
-      <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-      <p>&copy; 2026 NextGen Tech. All rights reserved.</p>
-    </div>
-  </footer>
+  <?php include("includes/footer.php"); ?>
 
-  <script>
+
+  <!-- <script>
     window.onload = function () {
 
       function displayCard(brand) {
@@ -265,6 +241,6 @@
         displayCard([products.phones[0], products.phones[1], products.tablets[0]]);
       });
     };
-  </script>
+  </script> -->
 </body>
 </html>

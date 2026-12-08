@@ -47,24 +47,7 @@
 
     <body>
     <!--  nav bar  -->
-      <header class="site-header">
-      <div class="container">
-        <!-- logo links to the home page -->
-        <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-
-        <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="phones.html">Phones</a></li>
-          <li><a href="tablets.html">Tablets</a></li>
-          <li><a href="laptops.html">Laptops</a></li>
-          <li><a href="repairs.html">Repairs</a></li>
-          <li><a href="bookARepair.html">Book a repair</a></li>
-          <li><a href="about.html" class="active">About</a></li>
-        </ul>
-        </nav>
-      </div>
-    </header>
+    <?php include("includes/header.php"); ?>
 
     <!-- About page container -->
     <div id="about-page">
@@ -132,14 +115,8 @@
 
     </div>
 
-        <!-- footer  -->
-    <footer class="site-footer">
-      <div class="container">
-      <!-- logo links to the home page -->
-        <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-        <p>&copy; 2026 NextGen Tech. All rights reserved.</p>
-      </div>
-    </footer>
+    <!-- footer  -->
+    <?php include("includes/footer.php"); ?>
 
     </body>
 </html>

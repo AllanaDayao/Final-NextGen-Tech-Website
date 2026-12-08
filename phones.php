@@ -1,120 +1,99 @@
 <!DOCTYPE html>
-  <head lang="en">
+<html lang="en">
+
+<head>
     <title>Phones</title>
     <!--JQuery CDN-->
-    <script
-      src="https://code.jquery.com/jquery-4.0.0.js"
-      integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel = "stylesheet" href = "style.css">
+    <link rel="stylesheet" href="style.css">
 
-    <style type = "text/css">
-      #phone-page {
+    <style type="text/css">
+    #phone-page {
         width: 100%;
         margin: auto;
         display: flex;
         flex-direction: column;
         justify-content: center;
-      }
-      #phone-showcase{
+    }
+
+    #phone-showcase {
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-      }
+    }
 
-      .phone-hero {
-        background-image: linear-gradient(rgb(0 0 0/ .55), rgb( 0 0 0/ .55)), url(images/phones.jpg);
-        background-size:cover;
+    .phone-hero {
+        background-image: linear-gradient(rgb(0 0 0/ .55), rgb(0 0 0/ .55)), url(images/phones.jpg);
+        background-size: cover;
         background-position: center;
         border-radius: 24px;
         padding: 60px 32px;
         margin: 30px auto;
         max-width: 1000px;
-      
-      }
-      .phone-hero h1 {
+
+    }
+
+    .phone-hero h1 {
         font-weight: 800;
         color: #fff;
-      }
-      .phone-hero p {
+    }
+
+    .phone-hero p {
         color: #fff;
-      }
-      .btn-primary {
+    }
+
+    .btn-primary {
         margin-left: 15px !important;
-      }
-      
-      
+    }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
     <!--  nav bar  -->
-      <header class="site-header">
-      <div class="container">
-        <!-- logo links to the home page -->
-        <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-
-        <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="phones.html" class = "active">Phones</a></li>
-          <li><a href="tablets.html">Tablets</a></li>
-          <li><a href="laptops.html">Laptops</a></li>
-          <li><a href="repairs.html">Repairs</a></li>
-          <li><a href="bookARepair.html">Book a repair</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
-        </nav>
-      </div>
-    </header>
-
+    <?php include("includes/header.php"); ?>
 
     <!-- Phone page container-->
     <div id="phone-page" class="card-container">
 
-      <!-- Intro section -->
-      <section class="phone-hero">
-        <h1>Phones<span style="color: #ff5d3a;">.</span></h1>
-        <p>
-          Discover cutting-edge smartphones featuring powerful professional camera systems, all-all intelligent batteries, and lightning fast 5G connectivity across top global brands.
-        </p>
-        
-      </section>
-      <!-- button to book a laptop repair-->
+        <!-- Intro section -->
+        <section class="phone-hero">
+            <h1>Phones<span style="color: #ff5d3a;">.</span></h1>
+            <p>
+                Discover cutting-edge smartphones featuring powerful professional camera systems, all-all intelligent
+                batteries, and lightning fast 5G connectivity across top global brands.
+            </p>
+
+        </section>
+        <!-- button to book a laptop repair-->
         <div id="bookRepair">
             <a href="bookARepair.html" class="btn-primary">Book a Phone Repair</a>
         </div>
-      <hr>
+        <hr>
 
-      <div class="filter-group">
-          <h2>Explore the Range</h2>
-          <h3>Filter our lastest phones by manufacturer and compare pricing and specifications</h3>
+        <div class="filter-group">
+            <h2>Explore the Range</h2>
+            <h3>Filter our lastest phones by manufacturer and compare pricing and specifications</h3>
 
-          <button class="filter-btn">All</button>
-          <button class="filter-btn">Apple</button>
-          <button class="filter-btn">Samsung</button>
-          <button class="filter-btn">Google</button>
-      </div>
-      
-     <hr>
-
-      <!-- container with phone cards -->
-      <div id="phone-showcase"></div>
-
-      <!-- footer  -->
-      <footer class="site-footer">
-        <div class="container">
-        <!-- logo links to the home page -->
-          <a href="index.html" class="logo"><strong>NextGen <span>Tech</span></strong></a>
-          <p>&copy; 2026 NextGen Tech. All rights reserved.</p>
+            <button class="filter-btn">All</button>
+            <button class="filter-btn">Apple</button>
+            <button class="filter-btn">Samsung</button>
+            <button class="filter-btn">Google</button>
         </div>
-      </footer>
 
-      <!-- event handling for buttons-->
+        <hr>
+
+        <!-- container with phone cards -->
+        <div id="phone-showcase"></div>
+
+        <!-- footer  -->
+        <?php include("includes/footer.php"); ?>
+
+
+        <!-- event handling for buttons
       <script>
         window.onload = function () {
 
@@ -183,7 +162,8 @@
             });
           });
         };
-      </script>
+      </script> -->
     </div>
-  </body>
+</body>
+
 </html>
