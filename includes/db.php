@@ -12,3 +12,6 @@ if ($conn->connect_error) {
 //select the database
 $conn->select_db($db);
 $conn->set_charset("utf8mb4");
+
+// show all times in Boston time (the database stores UTC)
+$conn->query("SET time_zone = '-05:00'");
