@@ -1,15 +1,19 @@
 <header class="site-header">
     <div class="container">
-        <!-- logo links to the home page --> <a href="index.html" class="logo"><strong>NextGen
+        <!-- logo links to the home page --> <a href="index.php" class="logo"><strong>NextGen
                 <span>Tech</span></strong></a>
-        <nav>
+
+        <!-- three-line menu button, only visible on small screens -->
+        <button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+
+        <nav id="main-nav">
             <ul class="nav-links">
                 <li><a href="index.php" class="active">Home</a></li>
-                <li class="has-dropdown"> <a href="#">Shop</a>
+                <li class="has-dropdown"> <a href="shop.php">Shop</a>
                     <ul class="dropdown">
-                        <li><a href="phones.php">Phones</a></li>
-                        <li><a href="tablets.php">Tablets</a></li>
-                        <li><a href="laptops.php">Laptops</a></li>
+                        <li><a href="shop.php?category=phones">Phones</a></li>
+                        <li><a href="shop.php?category=tablets">Tablets</a></li>
+                        <li><a href="shop.php?category=laptops">Laptops</a></li>
                     </ul>
                 </li>
                 <li><a href="repairs.php">Repairs</a></li>
@@ -19,3 +23,15 @@
         </nav>
     </div>
 </header>
+
+<script>
+    // opens or closes the menu on small screens
+    function toggleMenu() {
+        var nav = document.getElementById("main-nav");
+        if (nav.className == "open") {
+            nav.className = "";
+        } else {
+            nav.className = "open";
+        }
+    }
+</script>

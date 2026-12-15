@@ -318,3 +318,39 @@ a { text-decoration: none; }
     margin-top: 10px;
   }
 }
+
+/* hamburger menu */
+.menu-btn {
+  display: none;   /* hidden on wide screens */
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #171a1c;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .site-header .container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: 12px;
+  }
+  .menu-btn { display: block; }
+
+  /* menu is closed until the button is pressed */
+  #main-nav { display: none; width: 100%; }
+  #main-nav.open { display: block; }
+
+  .nav-links { flex-direction: column; }
+  .nav-links li { margin: 0; }
+
+  /* no hovering on phones, so always show the shop categories */
+  .nav-links .dropdown {
+    display: block;
+    position: static;
+    box-shadow: none;
+    background: none;
+    padding: 0 0 0 16px;
+  }
+}

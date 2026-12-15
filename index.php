@@ -1,3 +1,9 @@
+<?php
+require "includes/db.php";   // gives us $conn
+
+// featured products: two phones and the iPad Air
+$featured = $conn->query("SELECT * FROM products WHERE id IN (123, 133, 2001) ORDER BY id");
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +13,6 @@
   <meta name="keywords" content="NextGen Tech, phones, tablets, laptops, phone repair, screen replacement, battery replacement">
   <title>NextGen Tech | Home</title>
 
-  <!--JQuery CDN-->
-  <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
 
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -117,6 +121,8 @@
       justify-content: center;
     }
 
+    #featured .product-card img { object-fit: contain; }
+
     /*  repairs  */
     .repair-cta { text-align: center; }
 
@@ -145,8 +151,8 @@
             The latest devices and expert repairs, all under one roof. No jargon,
             no surprises, just technology made simple.
           </p>
-          <a href="phones.html" class="btn-primary">Shop devices &rarr;</a>
-          <a href="bookARepair.html" class="btn-secondary">Book a repair</a>
+          <a href="shop.php" class="btn-primary">Shop devices &rarr;</a>
+          <a href="repairs.php#book-container" class="btn-secondary">Book a repair</a>
 
           <ul class="perks">
             <li>&#10003; Free delivery</li>
@@ -168,17 +174,17 @@
         </div>
 
         <div class="card-row">
-          <a href="phones.html" class="category-card pink">
+          <a href="shop.php?category=phones" class="category-card pink">
             <h3>Phones</h3>
             <p>Stay connected, beautifully.</p>
             <strong>Shop phones &rarr;</strong>
           </a>
-          <a href="tablets.html" class="category-card blue">
+          <a href="shop.php?category=tablets" class="category-card blue">
             <h3>Tablets</h3>
             <p>Big screen. Endless possibilities.</p>
             <strong>Shop tablets &rarr;</strong>
           </a>
-          <a href="laptops.html" class="category-card green">
+          <a href="shop.php?category=laptops" class="category-card green">
             <h3>Laptops</h3>
             <p>Power for work and play.</p>
             <strong>Shop laptops &rarr;</strong>
@@ -193,7 +199,24 @@
         <div class="section-heading">
           <h2>Popular right now</h2>
         </div>
-        <div id="featured"></div>
+        <div id="featured">
+        <?php
+        while ($row = $featured->fetch_assoc()) {
+            $name  = htmlspecialchars($row["name"]);
+            $desc  = htmlspecialchars($row["description"]);
+            $image = htmlspecialchars($row["image"]);
+
+            echo "<div class='product-card'>";
+            echo   "<img src='$image' alt='$name' width='100%'>";
+            echo   "<div class='card-content'>";
+            echo     "<h2>$name</h2>";
+            echo     "<h3>Price: $" . $row["price"] . "</h3>";
+            echo     "<p>$desc</p>";
+            echo   "</div>";
+            echo "</div>";
+        }
+        ?>
+        </div>
       </div>
     </section>
 
@@ -205,8 +228,8 @@
           From cracked screens to tired batteries, our technicians
           will get your device back to its best.
         </p>
-        <a href="repairs.html" class="btn-primary">Explore repairs &rarr;</a>
-        <a href="bookARepair.html" class="btn-secondary">Book a repair</a>
+        <a href="repairs.php" class="btn-primary">Explore repairs &rarr;</a>
+        <a href="repairs.php#book-container" class="btn-secondary">Book a repair</a>
       </div>
     </section>
   </main>
@@ -215,32 +238,5 @@
   <?php include("includes/footer.php"); ?>
 
 
-  <!-- <script>
-    window.onload = function () {
-
-      function displayCard(brand) {
-        str = "";
-        brand.forEach(function (phone) {
-          str +=
-            "<div class = 'product-card'>" +
-            "<img src = '" + phone.image + "' width = '100%'>"
-            + "<div class = 'card-content'>"
-            + "<h2>" + phone.name + "</h2>"
-            + "<h3>" + "Price: $" + phone.price + "</h3>"
-            + "<p>" + phone.specs + "</p>"
-            + "</div>" +
-            "</div>";
-        });
-
-        document.getElementById("featured").innerHTML = str;
-      }
-
-      // read the same products.json the phones and tablets pages use:
-      // show the first 2 phones and the iPad Air (first tablet)
-      $.get("products.json", function (products) {
-        displayCard([products.phones[0], products.phones[1], products.tablets[0]]);
-      });
-    };
-  </script> -->
 </body>
 </html>
