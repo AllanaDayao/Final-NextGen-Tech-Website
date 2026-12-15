@@ -76,10 +76,13 @@ $bookings = $conn->query($sql);
       } elseif ($orders->num_rows == 0) {
           echo "<p class='muted'>No orders yet.</p>";
       } else {
+          // orders are newest first, so the first one shown is the user's last order
+          $orderNumber = $orders->num_rows;
           while ($order = $orders->fetch_assoc()) {
               $orderId = (int)$order["id"];
               echo "<div class='order-card'>";
-              echo "<h3>Order #" . $orderId . "</h3>";
+              echo "<h3>Order #" . $orderNumber . "</h3>";
+              $orderNumber--;
               echo "<p class='muted'>" . htmlspecialchars($order["created_at"]) . "</p>";
 
               // the products in this order (JOIN to get their names)

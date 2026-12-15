@@ -14,6 +14,7 @@ if (!isset($_SESSION["user_id"])) {
 $userId = (int)$_SESSION["user_id"];
 $error = "";
 $orderId = 0;
+$orderNumber = 0;
 $total = 0;
 
 if (!isset($_POST["cart"]) || $_POST["cart"] == "") {
@@ -69,6 +70,11 @@ if (!isset($_POST["cart"]) || $_POST["cart"] == "") {
         $conn->query($sql);
         $orderId = $conn->insert_id;
 
+        // the number shown to the user: how many orders they have placed, counting this one
+        $sql = "SELECT COUNT(*) AS n FROM orders WHERE user_id = $userId";
+        $count = $conn->query($sql)->fetch_assoc();
+        $orderNumber = $count["n"];
+
         foreach ($lines as $line) {
             $pid = $line["product_id"];
             $qty = $line["quantity"];
@@ -117,7 +123,7 @@ if (!isset($_POST["cart"]) || $_POST["cart"] == "") {
       <p class="error"><?php echo htmlspecialchars($error); ?></p>
       <p><a href="index.php">Back to the shop</a></p>
     <?php } else { ?>
-      <h1>Order #<?php echo $orderId; ?> placed!</h1>
+      <h1>Order #<?php echo $orderNumber; ?> placed!</h1>
       <ul>
         <?php
         foreach ($lines as $line) {
