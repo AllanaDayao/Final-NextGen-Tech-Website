@@ -101,18 +101,6 @@
             </div>
         </div>
 
-        <!-- contact -->
-        <div class="filter-group">
-            <h2>Contact Us</h2>
-            <p>We'd love to hear from you! Reach out using the information below.</p>
-            <p>123 Electric Street, Medford, MA</p>
-            <p>(555) 123-4567</p>
-            <p>
-                <a href="repairs.php#book-container" class="btn-primary">Book a repair</a>
-                <a href="repairs.php" class="btn-secondary">See repair prices</a>
-            </p>
-        </div>
-
     </div>
 
     <!-- footer  -->

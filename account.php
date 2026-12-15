@@ -2,8 +2,10 @@
 
 // CS20 Final Project: account.php
 
-session_start();
-require "includes/db.php";
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once "includes/db.php";
 
 // only logged-in users can see this page
 if (!isset($_SESSION["user_id"])) {
@@ -12,6 +14,7 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 $userId = (int)$_SESSION["user_id"];
+$userName = $_SESSION["name"] ?? "there";
 
 // this user's orders, newest first
 $sql = "SELECT id, total, created_at FROM orders WHERE user_id = $userId ORDER BY created_at DESC";
@@ -62,36 +65,43 @@ $bookings = $conn->query($sql);
   <?php include("includes/header.php"); ?>
 
   <main class="account-page">
-    <h1>Hi, <?php echo htmlspecialchars($_SESSION["name"]); ?></h1>
+    <h1>Hi, <?php echo htmlspecialchars($userName); ?></h1>
     <p><a href="logout.php" class="btn-secondary">Log out</a></p>
 
     <section>
       <h2>My orders</h2>
       <?php
-      if ($orders->num_rows == 0) {
+      if (!$orders) {
+          echo "<p class='muted'>Unable to load orders right now.</p>";
+      } elseif ($orders->num_rows == 0) {
           echo "<p class='muted'>No orders yet.</p>";
-      }
-      while ($order = $orders->fetch_assoc()) {
-          $orderId = $order["id"];
-          echo "<div class='order-card'>";
-          echo "<h3>Order #" . $orderId . "</h3>";
-          echo "<p class='muted'>" . $order["created_at"] . "</p>";
+      } else {
+          while ($order = $orders->fetch_assoc()) {
+              $orderId = (int)$order["id"];
+              echo "<div class='order-card'>";
+              echo "<h3>Order #" . $orderId . "</h3>";
+              echo "<p class='muted'>" . htmlspecialchars($order["created_at"]) . "</p>";
 
-          // the products in this order (JOIN to get their names)
-          $sql = "SELECT p.name, oi.quantity, oi.price
-                  FROM order_items oi INNER JOIN products p
-                  ON oi.product_id = p.id
-                  WHERE oi.order_id = $orderId";
-          $items = $conn->query($sql);
+              // the products in this order (JOIN to get their names)
+              $itemSql = "SELECT p.name, oi.quantity, oi.price
+                          FROM order_items oi INNER JOIN products p
+                          ON oi.product_id = p.id
+                          WHERE oi.order_id = $orderId";
+              $items = $conn->query($itemSql);
 
-          echo "<ul>";
-          while ($item = $items->fetch_assoc()) {
-              echo "<li>" . htmlspecialchars($item["name"]) . " × " . $item["quantity"]
-                 . " — $" . $item["price"] . "</li>";
+              echo "<ul>";
+              if ($items) {
+                  while ($item = $items->fetch_assoc()) {
+                      echo "<li>" . htmlspecialchars($item["name"]) . " × " . (int)$item["quantity"]
+                         . " — $" . htmlspecialchars($item["price"]) . "</li>";
+                  }
+                  $items->free();
+              }
+              echo "</ul>";
+              echo "<p><strong>Total: $" . htmlspecialchars($order["total"]) . "</strong></p>";
+              echo "</div>";
           }
-          echo "</ul>";
-          echo "<p><strong>Total: $" . $order["total"] . "</strong></p>";
-          echo "</div>";
+          $orders->free();
       }
       ?>
     </section>
@@ -99,15 +109,19 @@ $bookings = $conn->query($sql);
     <section>
       <h2>My repair bookings</h2>
       <?php
-      if ($bookings->num_rows == 0) {
+      if (!$bookings) {
+          echo "<p class='muted'>Unable to load repair bookings right now.</p>";
+      } elseif ($bookings->num_rows == 0) {
           echo "<p class='muted'>No repair bookings yet.</p>";
-      }
-      while ($b = $bookings->fetch_assoc()) {
-          echo "<div class='order-card'>";
-          echo "<h3>" . htmlspecialchars($b["device"]) . ": " . htmlspecialchars($b["repair"]) . "</h3>";
-          echo "<p class='muted'>Urgency: " . htmlspecialchars($b["urgency"]) . "</p>";
-          echo "<p>" . htmlspecialchars($b["description"]) . "</p>";
-          echo "</div>";
+      } else {
+          while ($b = $bookings->fetch_assoc()) {
+              echo "<div class='order-card'>";
+              echo "<h3>" . htmlspecialchars($b["device"]) . ": " . htmlspecialchars($b["repair"]) . "</h3>";
+              echo "<p class='muted'>Urgency: " . htmlspecialchars($b["urgency"]) . "</p>";
+              echo "<p>" . htmlspecialchars($b["description"]) . "</p>";
+              echo "</div>";
+          }
+          $bookings->free();
       }
       $conn->close();
       ?>

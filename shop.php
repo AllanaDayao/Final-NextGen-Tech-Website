@@ -1,23 +1,29 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-require "includes/db.php";   // gives us $conn
+require_once "includes/db.php"; // gives us $conn
 
 // which category was asked for? only these three are allowed
 $category = "all";
 if (isset($_GET["category"])) {
     $asked = $_GET["category"];
-    if ($asked == "phones" || $asked == "laptops" || $asked == "tablets") {
+    if ($asked === "phones" || $asked === "laptops" || $asked === "tablets") {
         $category = $asked;
     }
 }
 
 // build the query
-if ($category == "all") {
-    $sql = "SELECT * FROM products ORDER BY category, name";
+if ($category === "all") {
+    $sql = "SELECT id, name, brand, category, price, description, image, stock FROM products ORDER BY category, name";
 } else {
-    $sql = "SELECT * FROM products WHERE category = '$category' ORDER BY name";
+    $safeCategory = $conn->real_escape_string($category);
+    $sql = "SELECT id, name, brand, category, price, description, image, stock FROM products WHERE category = '$safeCategory' ORDER BY name";
 }
+
 $result = $conn->query($sql);
+$productCount = $result ? $result->num_rows : 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -113,41 +119,49 @@ $result = $conn->query($sql);
 
     <!-- category filters, each link reloads the page with a new category -->
     <div class="shop-filters">
-      <a href="shop.php" class="<?php if ($category == "all") echo "selected"; ?>">All</a>
-      <a href="shop.php?category=phones" class="<?php if ($category == "phones") echo "selected"; ?>">Phones</a>
-      <a href="shop.php?category=laptops" class="<?php if ($category == "laptops") echo "selected"; ?>">Laptops</a>
-      <a href="shop.php?category=tablets" class="<?php if ($category == "tablets") echo "selected"; ?>">Tablets</a>
+      <a href="shop.php" class="<?php if ($category === "all") echo "selected"; ?>">All</a>
+      <a href="shop.php?category=phones" class="<?php if ($category === "phones") echo "selected"; ?>">Phones</a>
+      <a href="shop.php?category=laptops" class="<?php if ($category === "laptops") echo "selected"; ?>">Laptops</a>
+      <a href="shop.php?category=tablets" class="<?php if ($category === "tablets") echo "selected"; ?>">Tablets</a>
     </div>
 
-    <p><?php echo $result->num_rows; ?> products</p>
+    <p><?php echo $productCount; ?> products</p>
 
     <?php
-    // one card per product
-    while ($row = $result->fetch_assoc()) {
-        // htmlspecialchars stops quotes or < > in the data from breaking the page
-        $name  = htmlspecialchars($row["name"]);
-        $brand = htmlspecialchars($row["brand"]);
-        $desc  = htmlspecialchars($row["description"]);
-        $image = htmlspecialchars($row["image"]);
+    if ($result && $result->num_rows > 0) {
+        // one card per product
+        while ($row = $result->fetch_assoc()) {
+            // htmlspecialchars stops quotes or < > in the data from breaking the page
+            $name  = htmlspecialchars($row["name"]);
+            $brand = htmlspecialchars($row["brand"]);
+            $desc  = htmlspecialchars($row["description"]);
+            $image = htmlspecialchars($row["image"]);
 
-        echo "<div class='product-row'>";
-        echo   "<div class='product-img'><img src='$image' alt='$name'></div>";
-        echo   "<div class='product-info'>";
-        echo     "<p class='brand'>$brand</p>";
-        echo     "<h3>$name</h3>";
-        echo     "<p class='price'>$" . $row["price"] . "</p>";
-        echo     "<p>$desc</p>";
-        if ($row["stock"] > 0) {
-            echo "<p>In stock: " . $row["stock"] . "</p>";
-            // the data- attributes are what addToCart() puts into the cart
-            echo "<button type='button' class='btn-primary' onclick='addToCart(this)'
-                  data-id='" . $row["id"] . "' data-name='$name'
-                  data-price='" . $row["price"] . "' data-stock='" . $row["stock"] . "'>Add to cart</button>";
-        } else {
-            echo "<p>Out of stock</p>";
+            echo "<div class='product-row'>";
+            echo   "<div class='product-img'><img src='$image' alt='$name'></div>";
+            echo   "<div class='product-info'>";
+            echo     "<p class='brand'>$brand</p>";
+            echo     "<h3>$name</h3>";
+            echo     "<p class='price'>$" . htmlspecialchars($row["price"]) . "</p>";
+            echo     "<p>$desc</p>";
+            if ((int)$row["stock"] > 0) {
+                echo "<p>In stock: " . (int)$row["stock"] . "</p>";
+                // the data- attributes are what addToCart() puts into the cart
+                echo "<button type='button' class='btn-primary' onclick='addToCart(this)'
+                      data-id='" . (int)$row["id"] . "' data-name='$name'
+                      data-price='" . htmlspecialchars($row["price"]) . "' data-stock='" . (int)$row["stock"] . "'>Add to cart</button>";
+            } else {
+                echo "<p>Out of stock</p>";
+            }
+            echo   "</div>";
+            echo "</div>";
         }
-        echo   "</div>";
-        echo "</div>";
+    } else {
+        echo "<p>No products found in this category.</p>";
+    }
+
+    if ($result) {
+        $result->free();
     }
     $conn->close();
     ?>
