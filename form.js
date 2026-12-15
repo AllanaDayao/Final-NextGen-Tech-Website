@@ -11,6 +11,7 @@ function validate() {
     document.getElementById("nameError").innerHTML = "";
     document.getElementById("emailError").innerHTML = "";
     document.getElementById("deviceError").innerHTML = "";
+    document.getElementById("repairError").innerHTML = "";
     document.getElementById("urgencyError").innerHTML = "";
     document.getElementById("describeError").innerHTML = "";
     document.getElementById("thank-you").innerHTML = "";
@@ -33,6 +34,13 @@ function validate() {
     deviceSelect = document.getElementById("selectDevice").value.trim();
     if (deviceSelect == "" || deviceSelect == " ") {
         document.getElementById("deviceError").innerHTML = "Please select a device";
+        isValid = false;
+    }
+
+    // checks if selected a repair
+    repairSelect = document.getElementById("selectRepair").value.trim();
+    if (repairSelect == "") {
+        document.getElementById("repairError").innerHTML = "Please select a repair";
         isValid = false;
     }
 
@@ -59,14 +67,6 @@ function validate() {
         isValid = false;
     }
 
-    // say thank you if form is completed
-    if (isValid) {
-        thanks = document.getElementById("thank-you");
-        thanks.innerHTML = "Thank you! Your repair request has been submitted."
-    
-        // resets form
-        document.getElementById("repairForm").reset();
-    }
-
-    return false;
+    // valid: send the form to repairs.php, which saves it and says thank you
+    return isValid;
 }

@@ -1,3 +1,35 @@
+<?php
+// CS20 Final Project: repairs.php
+session_start();
+require "includes/db.php";
+
+$message = "";
+
+// the form was submitted: save the booking
+if (isset($_POST["problem"])) {
+    $name = $conn->real_escape_string(trim($_POST["name"]));
+    $email = $conn->real_escape_string(trim($_POST["emailAdd"]));
+    $device = $conn->real_escape_string($_POST["Devices"]);
+    $repair = $conn->real_escape_string($_POST["repair"]);
+    $urgency = $conn->real_escape_string($_POST["urgency"]);
+    $description = $conn->real_escape_string(trim($_POST["problem"]));
+
+    // logged in: link the booking to the user so it shows on account.php
+    if (isset($_SESSION["user_id"])) {
+        $userId = (int)$_SESSION["user_id"];
+    } else {
+        $userId = "NULL";
+    }
+
+    $sql = "INSERT INTO repair_bookings (user_id, name, email, device, repair, urgency, description)
+            VALUES ($userId, '$name', '$email', '$device', '$repair', '$urgency', '$description')";
+    if ($conn->query($sql)) {
+        $message = "Thank you! Your repair request has been submitted.";
+    } else {
+        $message = "Something went wrong. Please try again.";
+    }
+}
+?>
 <!-- CS20 Midterm Project: Repairs.html -->
 
 <!DOCTYPE html>
@@ -84,9 +116,9 @@
 
 		<div class="form-card">
 
-			<div id="thank-you"></div>
+			<div id="thank-you"><?php echo $message; ?></div>
 
-				<form id="repairForm" name="repairForm" onsubmit="return validate()">
+				<form id="repairForm" name="repairForm" method="post" action="repairs.php" onsubmit="return validate()">
 
 					<!--Name field-->
 					<label>Name</label>
@@ -109,6 +141,20 @@
 					<option value="Tablets">Tablets</option>
 					</select>
 					<div id="deviceError" class="error-msg"></div>
+					<br />
+
+					<!--Repair type dropdown-->
+					<label type="text">Repair</label>
+					<select name="repair" id="selectRepair">
+					<option value=" ">Select A Repair</option>
+					<option value="Screen replacement">Screen replacement</option>
+					<option value="Battery replacement">Battery replacement</option>
+					<option value="Charging port">Charging port</option>
+					<option value="Back glass">Back glass</option>
+					<option value="Keyboard replacement">Keyboard replacement</option>
+					<option value="Diagnostics">Diagnostics</option>
+					</select>
+					<div id="repairError" class="error-msg"></div>
 					<br />
 
 					<!--Urgency radio buttons-->
