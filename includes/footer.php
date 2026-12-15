@@ -5,3 +5,6 @@
         <p>&copy; 2026 NextGen Tech. All rights reserved.</p>
     </div>
 </footer>
+
+<!-- shopping cart button and panel -->
+<?php include __DIR__ . "/cart.php"; ?>

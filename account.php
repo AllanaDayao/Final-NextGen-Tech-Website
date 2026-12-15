@@ -63,6 +63,7 @@ $bookings = $conn->query($sql);
 
   <main class="account-page">
     <h1>Hi, <?php echo htmlspecialchars($_SESSION["name"]); ?></h1>
+    <p><a href="logout.php" class="btn-secondary">Log out</a></p>
 
     <section>
       <h2>My orders</h2>

@@ -19,6 +19,8 @@
                 <li><a href="repairs.php">Repairs</a></li>
                 <li><a href="contacts.php">Contact</a></li>
                 <li><a href="about.php">About</a></li>
+                <!-- profile icon: account.php sends logged-out visitors to the login page -->
+                <li><a href="account.php" title="My account" aria-label="My account">&#128100;</a></li>
             </ul>
         </nav>
     </div>

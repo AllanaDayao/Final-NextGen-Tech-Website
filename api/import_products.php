@@ -2,9 +2,6 @@
 
 require __DIR__ . "/../includes/db.php";   
 
-// show the output as plain text instead of a web page
-header("Content-Type: text/plain; charset=utf-8");
-
 $categories = array(
     "smartphones" => "phones",
     "laptops"     => "laptops",
@@ -89,14 +86,14 @@ foreach ($rows as $r) {
 }
 
 //logs
-echo "Import complete.\n";
+echo "Import complete.<br>";
 foreach ($counts as $cat => $n) {
-    echo "  " . $cat . ": " . $n . "\n";
+    echo $cat . ": " . $n . "<br>";
 }
-echo "Total: " . count($rows) . " products\n";
+echo "Total: " . count($rows) . " products<br>";
 
 $result = $conn->query("SELECT COUNT(*) AS n FROM products");
 $row = $result->fetch_assoc();
-echo "Rows now in products table: " . $row["n"] . "\n";
+echo "Rows now in products table: " . $row["n"] . "<br>";
 
 $conn->close();

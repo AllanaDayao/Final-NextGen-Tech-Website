@@ -139,6 +139,10 @@ $result = $conn->query($sql);
         echo     "<p>$desc</p>";
         if ($row["stock"] > 0) {
             echo "<p>In stock: " . $row["stock"] . "</p>";
+            // the data- attributes are what addToCart() puts into the cart
+            echo "<button type='button' class='btn-primary' onclick='addToCart(this)'
+                  data-id='" . $row["id"] . "' data-name='$name'
+                  data-price='" . $row["price"] . "' data-stock='" . $row["stock"] . "'>Add to cart</button>";
         } else {
             echo "<p>Out of stock</p>";
         }
