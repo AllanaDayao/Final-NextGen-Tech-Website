@@ -229,7 +229,7 @@ $featured = $conn->query("SELECT * FROM products WHERE id IN (123, 133, 2001) OR
           will get your device back to its best.
         </p>
         <a href="repairs.php" class="btn-primary">Explore repairs &rarr;</a>
-        <a href="repairs.php#book-container" class="btn-secondary">Book a repair</a>
+        <a href="repairs.php" class="btn-secondary">Book a repair</a>
       </div>
     </section>
   </main>
